@@ -74,6 +74,7 @@ export default function Home() {
 
         {/* year select */}
         <div className=" items-center  my-4 px-5 py-4  border border-gray-200 rounded-2xl">
+          
           <div className="flex justify-between my-2 px-5 py-3">
             <h2 className="text-lg font-semibold text-gray-900">
               Total Users
@@ -107,46 +108,43 @@ export default function Home() {
 
         </div>
 
+        <div className="w-full rounded-2xl border border-gray-200 bg-white overflow-hidden">
 
-      </div>
+          {/* Header */}
+          <div className="px-5 py-4 border-b border-gray-200 rounded-t-2xl">
+            <h2 className="text-lg font-semibold text-gray-900">
+              Top Spending Users
+            </h2>
+          </div>
 
+          {/* List */}
+          <div>
+            {topUsers.map((user, index) => (
+              <div
+                key={index}
+                className="flex items-center justify-between px-5 py-4 border-b border-gray-200 last:border-b-0"
+              >
+                {/* Left */}
+                <div>
+                  <p className="font-semibold text-gray-900">
+                    {user.name}
+                  </p>
+                  <p className="text-sm text-gray-500">
+                    {user.phone}
+                  </p>
+                </div>
 
-      <div className="w-full rounded-2xl border border-gray-200 bg-white overflow-hidden">
+                {/* Right */}
+                <div className="font-semibold text-gray-900">
+                  + ${user.amount}
+                </div>
+              </div>
+            ))}
+          </div>
 
-        {/* Header */}
-        <div className="px-5 py-4 border-b border-gray-200 rounded-t-2xl">
-          <h2 className="text-lg font-semibold text-gray-900">
-            Top Spending Users
-          </h2>
         </div>
 
-        {/* List */}
-        <div>
-          {topUsers.map((user, index) => (
-            <div
-              key={index}
-              className="flex items-center justify-between px-5 py-4 border-b border-gray-200 last:border-b-0"
-            >
-              {/* Left */}
-              <div>
-                <p className="font-semibold text-gray-900">
-                  {user.name}
-                </p>
-                <p className="text-sm text-gray-500">
-                  {user.phone}
-                </p>
-              </div>
-
-              {/* Right */}
-              <div className="font-semibold text-gray-900">
-                + ${user.amount}
-              </div>
-            </div>
-          ))}
-        </div>
       </div>
-
-
 
     </>
   );

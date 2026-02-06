@@ -1,7 +1,9 @@
 @import "tailwindcss";
 
+
 body {
-  font-family: "Poppins";
+  /* font-family: "Poppins"; */
+  font-family: Outfit, sans-serif;
 }
 
 .flatpickr-wrapper {
