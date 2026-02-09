@@ -50,6 +50,9 @@ import OpenJobEdit from "./pages/CareerManagement/OpenJobEdit";
 import AddOpenjob from "./pages/CareerManagement/AddOpenjob";
 import AddReview from "./pages/HomeManagement/AddReview";
 import EditReview from "./pages/HomeManagement/EditReview";
+import BankWithdrawal from "./pages/HomeManagement/BankWithdrawal";
+import FaqView from "./pages/HomeManagement/CashboxView";
+import CashboxView from "./pages/HomeManagement/CashboxView";
 
 
 function App() {
@@ -103,6 +106,8 @@ function App() {
 
             {/* FAQ Management */}
             <Route path="faqs" element={<FaqTable />} />
+            <Route path="cashbox/view" element={<CashboxView />} />
+            <Route path="withdrawal-to-bank-list" element={<BankWithdrawal />} />
             <Route path="faqs/add" element={<AddFaq />} />
             <Route path="faqs/edit/:id" element={<EditFaq />} />
 

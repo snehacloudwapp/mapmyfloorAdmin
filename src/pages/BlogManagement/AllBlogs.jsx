@@ -7,91 +7,46 @@ import Input from "../../components/form/input/InputField";
 import Button from "../../components/ui/button/Button";
 import { Modal } from "../../components/ui/fullScreenModal/Modal";
 import PageBreadCrumb from "../../components/common/PageBreadCrumb";
-import { toast } from "react-toastify";
-import { AiOutlinePlus } from "react-icons/ai";
+
 
 const AllBlogs = () => {
-  const navigate = useNavigate();
-  const [search, setSearch] = useState("");
-  const [deleteRow, setDeleteRow] = useState(null);
-  const [currentPage, setCurrentPage] = useState(1);
-  const [perPage, setPerPage] = useState(5);
-  const [sortConfig, setSortConfig] = useState({ key: null, direction: "asc" });
 
-  const [data, setData] = useState([]);
-  const [loading, setLoading] = useState(false);
-
-  useEffect(() => {
-    const fetchBlogs = async () => {
-      try {
-        setLoading(true);
-        const res = await getBlogs();
-
-        const mappedData = res.map((item, index) => ({
-          id: item.id,
-          // sno: index + 1,
-          category: item.category?.name || "",
-          category_id: item.category_id,    // ✅ REQUIRED
-          title: item.title,
-          image: item.image,                // ✅ KEEP ORIGINAL STRING
-          description: item.description,
-          is_active: item.is_active,
-          createdAt: item.createdAt?.split("T")[0],
-        }));
-
-
-        setData(mappedData);
-      } catch (err) {
-        toast.error(err);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchBlogs();
-  }, []);
-
-
-  const filteredData = data.filter((row) => {
-    if (!search) return true;
-    const keyword = search.toLowerCase();
-
-    return (
-      row.title.toLowerCase().includes(keyword) ||
-      row.description.toLowerCase().includes(keyword)
-    );
+  const [formData, setFormData] = useState({
+    oldPassword: "",
+    newPassword: "",
+    confirmPassword: "",
   });
 
+  const [error, setError] = useState("");
 
-  /* ---------------- SORT ---------------- */
-  const sortedData = useMemo(() => {
-    if (!sortConfig.key) return filteredData;
-    const sorted = [...filteredData].sort((a, b) => {
-      const aVal = a[sortConfig.key] ?? "";
-      const bVal = b[sortConfig.key] ?? "";
-      if (typeof aVal === "string") return aVal.localeCompare(bVal);
-      return aVal - bVal;
+  const handleChange = (e) => {
+    setFormData({
+      ...formData,
+      [e.target.name]: e.target.value,
     });
-    return sortConfig.direction === "asc" ? sorted : sorted.reverse();
-  }, [filteredData, sortConfig]);
-  const start = (currentPage - 1) * perPage;
-  const paginatedData = sortedData.slice(start, start + perPage);
-  const totalPages = Math.ceil(sortedData.length / perPage);
+    setError("");
+  };
 
-  const handleDelete = async () => {
-    try {
-      await deleteBlog(deleteRow.id);
-      setData((prev) => prev.filter((d) => d.id !== deleteRow.id));
-      setDeleteRow(null);
-      toast.success("Blog deleted successfully");
-    } catch (error) {
-      toast.error(error);
+  const handleSubmit = (e) => {
+    e.preventDefault();
+
+    if (!formData.oldPassword || !formData.newPassword || !formData.confirmPassword) {
+      setError("All fields are required");
+      return;
     }
+
+    if (formData.newPassword !== formData.confirmPassword) {
+      setError("New password and confirm password do not match");
+      return;
+    }
+
+    console.log("Password Updated:", formData);
+    alert("Password updated successfully 🔐");
   };
 
   return (
     <div className="p-4">
-      <PageBreadCrumb pageTitle="All Blogs" />
+      <PageBreadCrumb pageTitle="Change Password" />
 
       <div
         className="
@@ -99,163 +54,63 @@ const AllBlogs = () => {
                     p-4 sm:p-6 md:p-6 lg:p-4
                     w-full mx-auto
                     max-w-[calc(100vw-var(--sidebar-space))]
-                    transition-all duration-300
-                "
-      >
-        {/* Search + Add */}
-        <div className="mb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    transition-all duration-300 ">
 
-          {/* Rows per page select */}
-          <select
-            value={perPage}
-            onChange={(e) => setPerPage(Number(e.target.value))}
-            className="rounded-lg border border-gray-200 px-3 py-2 text-sm"
+
+
+        <div className="overflow-x-auto">
+          <form
+            onSubmit={handleSubmit}
+            className="max-w-full mx-auto rounded-2xl  bg-white  space-y-5"
           >
-            <option value={5}>5 rows</option>
-            <option value={10}>10 rows</option>
-          </select>
+            <h2 className="text-lg font-semibold text-gray-800">
+              Change Password
+            </h2>
 
-          {/* Search + Add button */}
-          <div className="flex flex-col sm:flex-row sm:items-center gap-3 w-full sm:w-auto">
-            {/* Search input */}
-            <div className="w-full sm:max-w-[300px]">
-              <Input
-                placeholder="Search..."
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                className="w-full"
-              />
+            <Input
+              type="password"
+              name="oldPassword"
+              placeholder="Old Password"
+              value={formData.oldPassword}
+              onChange={handleChange}
+              error={!!error}
+            />
+
+            <Input
+              type="password"
+              name="newPassword"
+              placeholder="New Password"
+              value={formData.newPassword}
+              onChange={handleChange}
+              error={!!error}
+            />
+
+            <Input
+              type="password"
+              name="confirmPassword"
+              placeholder="Confirm Password"
+              value={formData.confirmPassword}
+              onChange={handleChange}
+              error={!!error}
+              hint={error}
+            />
+
+            <div className="flex justify-end gap-3 pt-2">
+              <Button variant="outline" type="button">
+                Cancel
+              </Button>
+
+              <Button variant="primary" type="submit">
+                Update Password
+              </Button>
             </div>
-
-            {/* Add button */}
-            <Button
-              variant="primary"
-              onClick={() => navigate("/blogs/add")}
-              startIcon={<AiOutlinePlus />}
-            >
-              Add
-            </Button>
-          </div>
-
+          </form>
         </div>
 
 
-        <div className="overflow-x-auto rounded-xl border border-gray-200">
-          <table className="min-w-full text-sm border-t">
-            <thead className="bg-gray-50 text-gray-600">
-              <tr>
-                <th className="px-4 py-3 text-left font-semibold">S.No  </th>
-                <th className="px-4 py-3 text-left font-semibold">Category</th>
-                <th className="px-4 py-3 text-left font-semibold">Title</th>
-                <th className="px-4 py-3 text-left font-semibold">Action</th>
-              </tr>
-            </thead>
-
-            <tbody>
-              {paginatedData.map((row, index) => (
-                <tr key={row.id} className="border-b border-gray-200">
-                  {/* Serial Number */}
-                  <td className="px-4 py-3">
-                    {(currentPage - 1) * perPage + index + 1}
-                  </td>
-                  <td className="px-4 py-3">{row.category}</td>
-                  <td className="px-4 py-3 max-w-[300px] truncate">
-                    {row.title}
-                  </td>
-
-                  <td className="px-4 py-3 flex gap-2">
-                    <Button
-                      size="sm"
-                      variant="edit"
-                      onClick={() =>
-                        navigate(`/blogs/edit/${row.id}`, {
-                          state: row,   // 👈 PASS FULL BLOG OBJECT
-                        })
-                      }
-                      startIcon={<CiEdit size={20} />}
-                    />
-
-                    {/* Delete */}
-                    <Button
-                      size="sm"
-                      variant="delete"
-                      onClick={() => setDeleteRow(row)}
-                      startIcon={<MdDeleteOutline size={20} />}
-                    />
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-        {/* Pagination */}
-        <div className="mt-6 flex items-center justify-end gap-2">
-          <button
-            disabled={currentPage === 1}
-            onClick={() => setCurrentPage((p) => p - 1)}
-            className="rounded-lg border px-3 py-1 text-sm disabled:opacity-50"
-          >
-            Prev
-          </button>
-          <span className="text-sm font-medium text-gray-600">
-            Page {currentPage} of {totalPages}
-          </span>
-          <button
-            disabled={currentPage === totalPages}
-            onClick={() => setCurrentPage((p) => p + 1)}
-            className="rounded-lg border px-3 py-1 text-sm disabled:opacity-50"
-          >
-            Next
-          </button>
-        </div>
       </div>
 
-      {/* Delete Modal */}
-      <Modal
-        isOpen={!!deleteRow}
-        showCloseButton={false}
-        onClose={() => setDeleteRow(null)}
-        className="flex items-center justify-center max-w-[350px] m-4"
-      >
-        <div className="bg-gray-200 rounded-2xl shadow-xl w-full max-w-md p-6 animate-fadeIn">
-          <div className="flex flex-col items-center text-center">
-            <div className="bg-red-100 text-red-600 rounded-full p-4 mb-4">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                className="h-8 w-8"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-                strokeWidth={2}
-              >
-                <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
-              </svg>
-            </div>
 
-            <h3 className="text-xl font-semibold mb-2 text-gray-800">Delete this Blog?</h3>
-            <p className="text-gray-500 mb-6">
-              {/* This action cannot be undone.  */}
-              Are you sure you want to delete.{" "}
-              {/* <span className="font-medium text-gray-700">{deleteRow?.title}</span>? */}
-            </p>
-
-            <div className="flex justify-center gap-4 w-full">
-              <button
-                onClick={handleDelete}
-                className="flex-1 bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg font-semibold transition-colors"
-              >
-                Delete
-              </button>
-              <button
-                onClick={() => setDeleteRow(null)}
-                className="flex-1 border border-gray-300 hover:bg-gray-100 text-gray-700 px-4 py-2 rounded-lg font-semibold transition-colors"
-              >
-                Cancel
-              </button>
-            </div>
-          </div>
-        </div>
-      </Modal>
     </div>
   );
 };

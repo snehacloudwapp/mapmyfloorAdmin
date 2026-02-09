@@ -70,8 +70,6 @@ export default function AboutusTable() {
         },
     ];
 
-
-
     const tableData = [
         {
             senderName: "Rahul Sharma",

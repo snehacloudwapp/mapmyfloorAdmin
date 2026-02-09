@@ -52,7 +52,7 @@ export const sidebarConfig = [
 
           { label: "Complete Cashbox", path: "/reviews", size: 16 },
           { label: "All Cashbox", path: "/faqs", size: 16 },
-          { label: "Bank  Withdrawals", path: "/faqs", size: 16 },
+          { label: "Bank  Withdrawals", path: "/withdrawal-to-bank-list", size: 16 },
         ],
       },
 
