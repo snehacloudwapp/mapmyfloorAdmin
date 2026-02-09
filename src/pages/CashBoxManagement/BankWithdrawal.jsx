@@ -197,7 +197,7 @@ const BankWithdrawal = () => {
             >
 
                 {/* Table */}
-                <div className="p-3">
+                <div className="p-2">
                     <CommonTable
                         title="Withdrawal To BankList List"
                         columns={columns}

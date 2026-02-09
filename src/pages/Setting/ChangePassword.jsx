@@ -7,9 +7,10 @@ import Input from "../../components/form/input/InputField";
 import Button from "../../components/ui/button/Button";
 import { Modal } from "../../components/ui/fullScreenModal/Modal";
 import PageBreadCrumb from "../../components/common/PageBreadCrumb";
+import Label from "../../components/form/Label";
 
 
-const AllBlogs = () => {
+const ChangePassword = () => {
 
   const [formData, setFormData] = useState({
     oldPassword: "",
@@ -67,6 +68,7 @@ const AllBlogs = () => {
               Change Password
             </h2>
 
+            <Label>Old Password</Label>
             <Input
               type="password"
               name="oldPassword"
@@ -76,6 +78,8 @@ const AllBlogs = () => {
               error={!!error}
             />
 
+
+            <Label>New Password</Label>
             <Input
               type="password"
               name="newPassword"
@@ -85,6 +89,8 @@ const AllBlogs = () => {
               error={!!error}
             />
 
+
+            <Label>Confirm Password</Label>
             <Input
               type="password"
               name="confirmPassword"
@@ -115,4 +121,4 @@ const AllBlogs = () => {
   );
 };
 
-export default AllBlogs;
+export default ChangePassword;

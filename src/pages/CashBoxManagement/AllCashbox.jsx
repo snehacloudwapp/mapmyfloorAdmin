@@ -1,27 +1,18 @@
 import React, { useEffect, useState, useMemo } from "react";
 import { useNavigate } from "react-router-dom";
 import PageBreadcrumb from "../../components/common/PageBreadCrumb";
-import { Modal } from "../../components/ui/fullScreenModal/Modal";
-import Input from "../../components/form/input/InputField";
 import Button from "../../components/ui/button/Button";
-import { CiEdit } from "react-icons/ci";
-import { MdDeleteOutline } from "react-icons/md";
-import { AiOutlinePlus } from "react-icons/ai";
-import { getFaqs, deleteFaq } from "../../api/home";
-import { toast } from "react-toastify";
 import Pagination from "../../components/common/Pagination";
 import CommonTable from "../../components/common/CommonTable";
+import { IoIosEye } from "react-icons/io";
 
-export default function FaqTable() {
+export default function AllCashbox() {
   const navigate = useNavigate();
 
-  const [data, setData] = useState([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState("");
   const [perPage, setPerPage] = useState(10);
   const [currentPage, setCurrentPage] = useState(1);
-  const [sortConfig, setSortConfig] = useState({ key: null, direction: "asc" });
-  const [deleteRow, setDeleteRow] = useState(null);
 
   useEffect(() => {
     setLoading(false);
@@ -273,12 +264,13 @@ export default function FaqTable() {
   const actions = (row) => {
     return (
       <div className="flex gap-2">
-        <button
+
+        <Button
           onClick={() => navigate("/cashbox/view")}
-          className="px-2 py-1 bg-blue-500 text-white rounded"
-        >
-          view
-        </button>
+          size="sm"
+          variant="view"
+          startIcon={<IoIosEye size={20} />}
+        />
 
 
       </div>
@@ -306,7 +298,7 @@ export default function FaqTable() {
 
 
         {/* Table */}
-        <div className="p-3">
+        <div className="p-1">
           <CommonTable
             title="Complete Cashbox List"
             columns={columns}

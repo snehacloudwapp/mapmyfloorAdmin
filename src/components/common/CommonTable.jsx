@@ -81,7 +81,7 @@ export default function CommonTable({
                             value={searchTerm}
                             onChange={(e) => {
                                 setSearchTerm(e.target.value);
-                                onSearchChange && onSearchChange(e.target.value);
+                                onSearchChange(e.target.value);
                             }}
                             className="w-full sm:w-64 px-4 py-2 border border-gray-300 rounded-lg text-sm"
                         />

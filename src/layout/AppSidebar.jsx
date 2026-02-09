@@ -2,10 +2,10 @@ import { Link, useLocation } from "react-router-dom";
 import { useState, useEffect } from "react";
 import { LuLayoutGrid } from "react-icons/lu";
 import { HiOutlineUserCircle } from "react-icons/hi";
-import { FaTimeline, FaHand } from "react-icons/fa6";
+import { FaTimeline, FaHand, FaCircleUser } from "react-icons/fa6";
 import { FaUserTie } from "react-icons/fa";
 import { AiFillHome } from "react-icons/ai";
-import { MdGroup } from "react-icons/md";
+import { MdGroup, MdOutlineContentCopy } from "react-icons/md";
 import { HiNewspaper } from "react-icons/hi2";
 import { RiGalleryLine } from "react-icons/ri";
 import { CgMoreO } from "react-icons/cg";
@@ -17,6 +17,7 @@ import { FaGraduationCap } from "react-icons/fa6";
 
 
 import Logo from '/images/logo/logo.png'
+import { IoMdSettings } from "react-icons/io";
 
 /* ================= ICON WRAPPER ================= */
 const ICON_WRAPPER = "flex items-center justify-center shrink-0";
@@ -43,7 +44,7 @@ export const sidebarConfig = [
     items: [
 
       { label: "Dashboard", path: "/", icon: LuLayoutGrid, size: 18 },
-      { label: "User", path: "/users", icon: RiGalleryLine, size: 20 },
+      { label: "User", path: "/users", icon: FaCircleUser, size: 20 },
       {
         label: "CashBox",
         icon: IoHomeOutline,
@@ -58,7 +59,7 @@ export const sidebarConfig = [
 
       {
         label: "Others",
-        icon: FaGraduationCap,
+        icon: MdOutlineContentCopy,
         size: 20,
         children: [
           { label: "Help Center", path: "/help-center", size: 16 },
@@ -68,17 +69,13 @@ export const sidebarConfig = [
 
         ],
       },
-
-
-
-
       {
         label: "Settings",
-        icon: FaHand,
+        icon: IoMdSettings,
         size: 16,
         children: [
           {
-            label: "Change Password", path: "/blogs", size: 16
+            label: "Change Password", path: "/change-password", size: 16
           }
 
         ],
@@ -108,7 +105,7 @@ function SidebarItem({ item, pathname, closeSidebar }) {
 
   if (hasChildren) {
     return (
-      <div className="space-y-1">
+      <div className="space-y-2">
         <button
           onClick={() => setOpen(!open)}
           className={`group w-full flex items-center justify-between rounded-lg px-3 py-2 text-sm font-medium transition
@@ -208,7 +205,7 @@ export default function AppSidebar({ sidebarOpen, closeSidebar }) {
               {section.section}
             </p>
 
-            <div className="space-y-1">
+            <div className="space-y-2">
               {section.items.map(item => (
                 <SidebarItem
                   key={item.label}

@@ -6,6 +6,8 @@ import { useNavigate } from "react-router-dom";
 import Button from "../../components/ui/button/Button";
 import { CiEdit } from "react-icons/ci";
 import { MdDeleteOutline } from "react-icons/md";
+import { Modal } from "../../components/ui/fullScreenModal/Modal";
+import { toast } from "react-toastify";
 
 /* ---------------- COLUMNS ---------------- */
 const columns = [
@@ -58,39 +60,52 @@ export default function Faqs() {
   const [perPage] = useState(10);
   const [currentPage, setCurrentPage] = useState(1);
   const [loading, setLoading] = useState(true);
+  const [deleteRow, setDeleteRow] = useState(null);
+  const [rows, setRows] = useState(faqData);
+
 
   useEffect(() => {
     setLoading(false);
   }, []);
 
-  const totalCount = faqData.length;
+  const totalCount = rows.length;
+
 
   /* ---------------- PAGINATION ---------------- */
   const paginatedData = useMemo(() => {
     const start = (currentPage - 1) * perPage;
     const end = start + perPage;
-    return faqData.slice(start, end);
-  }, [currentPage, perPage]);
+    return rows.slice(start, end);
+
+  }, [currentPage, perPage, rows]);
 
   /* ---------------- ACTION BUTTONS ---------------- */
-  const actions = (row) => {
-    return (
-      <div className="flex gap-2">
-        <Button
-          size="sm"
-          variant="edit"
-          onClick={() => navigate(`/faqs/edit/${item.id}`)}
-          startIcon={<CiEdit size={18} />}
-        />
-        <Button
-          size="sm"
-          variant="delete"
-          onClick={() => setDeleteRow(item)}
-          startIcon={<MdDeleteOutline size={18} />}
-        />
-      </div>
-    );
+  const actions = (row) => (
+    <div className="flex gap-2">
+      <Button
+        size="sm"
+        variant="edit"
+        onClick={() => navigate(`/faqs/edit/${row.id}`)}
+        startIcon={<CiEdit size={18} />}
+      />
+      <Button
+        size="sm"
+        variant="delete"
+        onClick={() => setDeleteRow(row)}
+        startIcon={<MdDeleteOutline size={18} />}
+      />
+    </div>
+  );
+
+
+  const handleDelete = () => {
+    if (!deleteRow) return;
+
+    setRows(prev => prev.filter(r => r.id !== deleteRow.id));
+    toast.success("Deleted successfully");
+    setDeleteRow(null);
   };
+
 
   if (loading) {
     return <div className="p-6">Loading...</div>;
@@ -128,6 +143,47 @@ export default function Faqs() {
             onPageChange={(page) => setCurrentPage(page)}
           />
         </div>
+
+        {/* Delete modal */}
+        <Modal
+          isOpen={!!deleteRow}
+          onClose={() => setDeleteRow(null)}
+          showCloseButton={false}
+          className="flex items-center justify-center max-w-[350px] m-4"
+        >
+          <div className="bg-gray-200 rounded-2xl shadow-xl w-full max-w-md p-6">
+            <div className="flex flex-col items-center text-center">
+
+              <div className="bg-red-100 text-red-600 rounded-full p-4 mb-4">
+                ✕
+              </div>
+
+              <h3 className="text-xl font-semibold mb-2 text-gray-800">
+                Delete "{deleteRow?.title}"
+              </h3>
+
+              <p className="text-gray-500 mb-6"> Are you sure you want to delete.</p>
+
+              <div className="flex justify-center gap-4 w-full">
+                <button
+                  onClick={handleDelete}
+                  className="flex-1 bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg font-semibold"
+                >
+                  Delete
+                </button>
+
+                <button
+                  onClick={() => setDeleteRow(null)}
+                  className="flex-1 border border-gray-300 hover:bg-gray-100 text-gray-700 px-4 py-2 rounded-lg font-semibold"
+                >
+                  Cancel
+                </button>
+              </div>
+
+            </div>
+          </div>
+        </Modal>
+
       </div>
     </>
   );
