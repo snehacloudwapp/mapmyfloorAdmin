@@ -43,68 +43,46 @@ export const sidebarConfig = [
     items: [
 
       { label: "Dashboard", path: "/", icon: LuLayoutGrid, size: 18 },
+      { label: "User", path: "/about-us", icon: RiGalleryLine, size: 20 },
       {
-        label: "Home",
+        label: "CashBox",
         icon: IoHomeOutline,
         size: 20,
         children: [
 
-          { label: "Review", path: "/reviews", size: 16 },
-          { label: "FAQ", path: "/faqs", size: 16 },
+          { label: "Complete Cashbox", path: "/reviews", size: 16 },
+          { label: "All Cashbox", path: "/faqs", size: 16 },
+          { label: "Bank  Withdrawals", path: "/faqs", size: 16 },
         ],
       },
 
       {
-        label: "Career",
+        label: "Others",
         icon: FaGraduationCap,
         size: 20,
         children: [
-          { label: "Job Applications", path: "/careers", size: 16 },
-          { label: "Open Job", path: "/careers/open-jobs", size: 16 },
+          { label: "Help Center", path: "/careers", size: 16 },
+          { label: "FAQ", path: "/careers/open-jobs", size: 16 },
+          { label: "Terms & Condition", path: "/careers/open-jobs", size: 16 },
+          { label: "Privacy Policy", path: "/careers/open-jobs", size: 16 },
 
         ],
       },
 
 
-      { label: "About", path: "/about-us", icon: RiGalleryLine, size: 20 },
+
 
       {
-        label: " Blog",
+        label: "Settings",
         icon: FaHand,
         size: 16,
         children: [
           {
-            label: "All Blog", path: "/blogs", size: 16
-          },
-          { label: "Blog Category", path: "/blog-categories", size: 16 },
+            label: "Change Password", path: "/blogs", size: 16
+          }
+
         ],
       },
-      {
-        label: "Service",
-        icon: HiNewspaper,
-        size: 16,
-        children: [
-          {
-            label: "All Service", path: "/services", size: 16
-          },
-          { label: "Service Category", path: "/service-categories", size: 16 },
-        ],
-      },
-      {
-        label: "Portfolio",
-        icon: HiNewspaper,
-        size: 16,
-        children: [
-          {
-            label: "All Portfolio", path: "/portfolios", size: 16
-          },
-          { label: "Portfolio Category", path: "/portfolio-categories", size: 16 },
-        ],
-      },
-
-      { label: "Contact", path: "/contacts", icon: HiOutlineUserCircle, size: 20 },
-
-
     ],
   },
 ];
