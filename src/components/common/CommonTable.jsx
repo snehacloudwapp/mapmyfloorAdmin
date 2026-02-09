@@ -102,7 +102,7 @@ export default function CommonTable({
             {/* Table */}
             <div className="max-w-full overflow-x-auto">
                 <Table>
-                    <TableHeader className="border-b border-gray-100 ">
+                    <TableHeader className="border-b border-gray-100 dark:border-white/[0.05]">
                         <TableRow>
 
                             <TableCell isHeader className="px-5 py-3 font-medium text-gray-500 text-theme-xs text-start">
@@ -110,6 +110,7 @@ export default function CommonTable({
                             </TableCell>
 
                             {columns.map((col) => (
+
                                 <TableCell
                                     key={col.key}
                                     isHeader
@@ -120,12 +121,14 @@ export default function CommonTable({
                                 </TableCell>
                             ))}
 
-                            {actions && <TableCell
-                                isHeader
-                                className="px-5 py-3 font-medium text-gray-500 text-theme-xs text-start"
-                            >
-                                Action
-                            </TableCell>}
+                            {actions && (
+                                <TableCell
+                                    isHeader
+                                    className="px-5 py-3 font-medium text-gray-500 text-theme-xs text-start"
+                                >
+                                    Action
+                                </TableCell>
+                            )}
                         </TableRow>
                     </TableHeader>
 
