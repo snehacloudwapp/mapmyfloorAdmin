@@ -21,8 +21,8 @@ const Button = ({
       "bg-blue-500 text-white shadow hover:bg-blue-600 disabled:bg-blue-300",
     outline:
       "bg-white text-gray-700 border border-gray-300 hover:bg-gray-50",
-    edit: "rounded-lg bg-yellow-100 p-2 hover:bg-yellow-200",
-    delete: "rounded-lg bg-red-100 p-2 hover:bg-red-200",
+    edit: "rounded-lg bg-yellow-200 p-2 hover:bg-yellow-300",
+    delete: "rounded-lg bg-red-200 p-2 hover:bg-red-300",
     view: "rounded-lg bg-blue-100 p-2 hover:bg-blue-200",
     signIn: "rounded-lg bg-slate-800 p-2 hover:bg-slate-900 text-white",
     logout: "rounded-lg text-white bg-red-500 p-2 hover:bg-red-500",

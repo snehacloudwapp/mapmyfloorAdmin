@@ -132,9 +132,9 @@ export default function CommonTable({
                         </TableRow>
                     </TableHeader>
 
-                    <TableBody className="divide-y divide-gray-100 ">
+                    <TableBody className="divide-y divide-gray-100">
                         {filteredData.map((row, index) => (
-                            <TableRow key={index}>
+                            <TableRow className="hover:bg-gray-200" key={index}>
                                 <TableCell className="px-5 py-3 text-gray-600  text-theme-sm">
                                     {(currentPage - 1) * perPage + index + 1}
                                 </TableCell>

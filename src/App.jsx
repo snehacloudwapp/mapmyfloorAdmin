@@ -31,7 +31,7 @@ import AboutusTable from "./pages/Aboutus/AboutusTable";
 import AboutEdit from "./pages/Aboutus/AboutEdit";
 
 import FaqTable from "./pages/HomeManagement/FaqTable";
-import AddFaq from "./pages/HomeManagement/AddFaq";
+import AddFaq from "./pages/ContentManage/AddFaq";
 import EditFaq from "./pages/HomeManagement/EditFaq";
 
 import SignIn from "./pages/Auth/SignIn";
@@ -50,6 +50,10 @@ import OpenJobEdit from "./pages/CareerManagement/OpenJobEdit";
 import AddOpenjob from "./pages/CareerManagement/AddOpenjob";
 import AddReview from "./pages/HomeManagement/AddReview";
 import EditReview from "./pages/HomeManagement/EditReview";
+import HelpCenter from "./pages/ContentManage/HelpCenter";
+import Faqs from "./pages/ContentManage/Faqs";
+import TermsCondition from "./pages/ContentManage/TermsCondition";
+import PrivacyPolicy from "./pages/ContentManage/PrivacyPolicy";
 import BankWithdrawal from "./pages/HomeManagement/BankWithdrawal";
 import FaqView from "./pages/HomeManagement/CashboxView";
 import CashboxView from "./pages/HomeManagement/CashboxView";
@@ -66,45 +70,48 @@ function App() {
             <Route index element={<Home />} />
 
             {/* Career Management */}
-            <Route path="careers" element={<CareerTable />} />
+            {/* <Route path="careers" element={<CareerTable />} />
             <Route path="careers/view/:id" element={<CareerPostView />} />
             <Route path="careers/open-jobs" element={<OpenJobTable />} />
             <Route path="careers/open-jobs/add" element={<AddOpenjob />} />
-            <Route path="careers/open-jobs/edit/:id" element={<OpenJobEdit />} />
+            <Route path="careers/open-jobs/edit/:id" element={<OpenJobEdit />} /> */}
 
-            {/* About Us */}
-            <Route path="about-us" element={<AboutusTable />} />
-            <Route path="about-us/edit/:id" element={<AboutEdit />} />
+            {/* Users */}
+            <Route path="users" element={<AboutusTable />} />
+            {/* <Route path="about-us/edit/:id" element={<AboutEdit />} /> */}
 
-            {/* Blog Management */}
+            {/* Blog Management
             <Route path="blogs" element={<AllBlogs />} />
             <Route path="blogs/add" element={<AddBlog />} />
             <Route path="blogs/edit/:id" element={<EditBlogs />} />
             <Route path="blog-categories" element={<AllBlogcategory />} />
             <Route path="blog-categories/add" element={<AddCategory />} />
-            <Route path="blog-categories/edit/:id" element={<EditBlogsCategory />} />
+            <Route path="blog-categories/edit/:id" element={<EditBlogsCategory />} /> */}
 
             {/* Portfolio Management */}
-            <Route path="portfolios" element={<AllPortfolio />} />
+            {/* <Route path="portfolios" element={<AllPortfolio />} />
             <Route path="portfolios/add" element={<AddPortfolio />} />
             <Route path="portfolios/edit/:id" element={<EditPortfolio />} />
             <Route path="portfolio-categories" element={<AllPortfolioCategory />} />
             <Route path="portfolio-categories/add" element={<AddPortfolioCategory />} />
-            <Route path="portfolio-categories/edit/:id" element={<EditPortfolioCategory />} />
+            <Route path="portfolio-categories/edit/:id" element={<EditPortfolioCategory />} /> */}
 
             {/* Service Management */}
-            <Route path="services" element={<ServiceTable />} />
+            {/* <Route path="services" element={<ServiceTable />} />
             <Route path="services/add" element={<AddService />} />
             <Route path="services/edit/:id" element={<EditService />} />
             <Route path="service-categories" element={<ServiceCategoryTable />} />
             <Route path="service-categories/add" element={<AddServiceCategory />} />
-            <Route path="service-categories/edit/:id" element={<EditServiceCategory />} />
+            <Route path="service-categories/edit/:id" element={<EditServiceCategory />} /> */}
 
             {/* Contact Management */}
-            <Route path="contacts" element={<ContctTable />} />
-            <Route path="contacts/view/:id" element={<ViewContactUser />} />
+            {/* <Route path="contacts" element={<ContctTable />} />
+            <Route path="contacts/view/:id" element={<ViewContactUser />} /> */}
 
             {/* FAQ Management */}
+
+            {/* <Route path="faqs/add" element={<AddFaq />} />
+            <Route path="faqs/edit/:id" element={<EditFaq />} /> */}
             <Route path="faqs" element={<FaqTable />} />
             <Route path="cashbox/view" element={<CashboxView />} />
             <Route path="withdrawal-to-bank-list" element={<BankWithdrawal />} />
@@ -112,10 +119,18 @@ function App() {
             <Route path="faqs/edit/:id" element={<EditFaq />} />
 
             {/* Reviews */}
-            <Route path="reviews" element={<ReviewTable />} />
+            {/* <Route path="reviews" element={<ReviewTable />} />
             <Route path="reviews/view/:id" element={<ReviewView />} />
             <Route path="reviews/add" element={<AddReview />} />
-            <Route path="reviews/update/:id" element={<EditReview />} />
+            <Route path="reviews/update/:id" element={<EditReview />} /> */}
+
+            {/* Content Management */}
+            <Route path="help-center" element={<HelpCenter />} />
+            <Route path="faqs" element={<Faqs />} />
+            <Route path="add/faqs" element={<AddFaq />} />
+            <Route path="terms-condition" element={<TermsCondition />} />
+            <Route path="privacy-policy" element={<PrivacyPolicy />} />
+
 
             {/* Not Found */}
             <Route path="*" element={<NotFound />} />
