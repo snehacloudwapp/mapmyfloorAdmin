@@ -12,37 +12,71 @@ export default function CKTextEditor({
       <CKEditor
         editor={ClassicEditor}
         data={value}
-        config={{
-          placeholder,
-          toolbar: {
-            items: [
-              "heading",
-              "|",
-              "bold",
-              "italic",
-              "underline",
-              "strikethrough",
-              "|",
-              "fontSize",
-              "fontColor",
-              "fontBackgroundColor",
-              "|",
-              "alignment",
-              "|",
-              "numberedList",
-              "bulletedList",
-              "outdent",
-              "indent",
-              "|",
-              "link",
-              "blockQuote",
-              "insertTable",
-              "mediaEmbed",
-              "undo",
-              "redo",
-            ],
-          },
-        }}
+       config={{
+              placeholder: "Write content here...",
+
+              /* ✅ FIX HEADING SHIFT */
+              heading: {
+                options: [
+                  { model: "paragraph", title: "Paragraph", class: "ck-heading_paragraph" },
+                  { model: "heading1", view: "h1", title: "Heading 1", class: "ck-heading_heading1" },
+                  { model: "heading2", view: "h2", title: "Heading 2", class: "ck-heading_heading2" },
+                  { model: "heading3", view: "h3", title: "Heading 3", class: "ck-heading_heading3" },
+                ],
+              },
+
+              /* ✅ FULL CMS TOOLBAR */
+              toolbar: [
+                "heading",
+                "|",
+                "bold",
+                "italic",
+                "underline",
+                "strikethrough",
+                "|",
+                "link",
+                "blockQuote",
+                "codeBlock",
+                "|",
+                "bulletedList",
+                "numberedList",
+                "todoList",
+                "|",
+                "outdent",
+                "indent",
+                "|",
+                "insertTable",
+                "imageUpload",
+                "mediaEmbed",
+                "|",
+                "undo",
+                "redo",
+              ],
+
+              /* ✅ TABLE TOOLS */
+              table: {
+                contentToolbar: [
+                  "tableColumn",
+                  "tableRow",
+                  "mergeTableCells",
+                ],
+              },
+
+              /* ✅ LINK SETTINGS */
+              link: {
+                addTargetToExternalLinks: true,
+              },
+
+              /* ✅ IMAGE SETTINGS */
+              image: {
+                toolbar: [
+                  "imageTextAlternative",
+                  "imageStyle:inline",
+                  "imageStyle:block",
+                  "imageStyle:side",
+                ],
+              },
+            }}
         onChange={(event, editor) => {
           const data = editor.getData();
           onChange?.(data);

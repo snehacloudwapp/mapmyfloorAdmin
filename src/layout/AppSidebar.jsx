@@ -43,16 +43,16 @@ export const sidebarConfig = [
     items: [
 
       { label: "Dashboard", path: "/", icon: LuLayoutGrid, size: 18 },
-      { label: "User", path: "/about-us", icon: RiGalleryLine, size: 20 },
+      { label: "User", path: "/users", icon: RiGalleryLine, size: 20 },
       {
         label: "CashBox",
         icon: IoHomeOutline,
         size: 20,
         children: [
 
-          { label: "Complete Cashbox", path: "/reviews", size: 16 },
-          { label: "All Cashbox", path: "/faqs", size: 16 },
-          { label: "Bank  Withdrawals", path: "/faqs", size: 16 },
+          { label: "Complete Cashbox", path: "/complete-cashbox", size: 16 },
+          { label: "All Cashbox", path: "/all-cashbox", size: 16 },
+          { label: "Bank  Withdrawals", path: "/bank-withdrawals", size: 16 },
         ],
       },
 
@@ -61,10 +61,10 @@ export const sidebarConfig = [
         icon: FaGraduationCap,
         size: 20,
         children: [
-          { label: "Help Center", path: "/careers", size: 16 },
-          { label: "FAQ", path: "/careers/open-jobs", size: 16 },
-          { label: "Terms & Condition", path: "/careers/open-jobs", size: 16 },
-          { label: "Privacy Policy", path: "/careers/open-jobs", size: 16 },
+          { label: "Help Center", path: "/help-center", size: 16 },
+          { label: "FAQ", path: "/faqs", size: 16 },
+          { label: "Terms & Condition", path: "/terms-condition", size: 16 },
+          { label: "Privacy Policy", path: "/privacy-policy", size: 16 },
 
         ],
       },

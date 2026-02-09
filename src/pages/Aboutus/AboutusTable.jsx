@@ -9,6 +9,7 @@ import Button from "../../components/ui/button/Button";
 import { CiEdit } from "react-icons/ci";
 import CommonTable from "../../components/common/CommonTable";
 import Pagination from "../../components/common/Pagination";
+import { MdDeleteOutline } from "react-icons/md";
 
 
 /* ---------------- SORT ICONS ---------------- */
@@ -331,19 +332,18 @@ export default function AboutusTable() {
     const actions = (row) => {
         return (
             <div className="flex gap-2">
-                <button
-                    onClick={() => console.log("Edit", row)}
-                    className="px-2 py-1 bg-blue-500 text-white rounded"
-                >
-                    Edit
-                </button>
-
-                <button
-                    onClick={() => console.log("Delete", row)}
-                    className="px-2 py-1 bg-red-500 text-white rounded"
-                >
-                    Delete
-                </button>
+                <Button
+                    size="sm"
+                    variant="edit"
+                    onClick={() => navigate(`/faqs/edit/${item.id}`)}
+                    startIcon={<CiEdit size={18} />}
+                />
+                <Button
+                    size="sm"
+                    variant="delete"
+                    onClick={() => setDeleteRow(item)}
+                    startIcon={<MdDeleteOutline size={18} />}
+                />
             </div>
         );
     };
