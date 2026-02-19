@@ -102,9 +102,9 @@ const ChangePassword = () => {
             />
 
             <div className="flex justify-end gap-3 pt-2">
-              <Button variant="outline" type="button">
+              {/* <Button variant="outline" type="button">
                 Cancel
-              </Button>
+              </Button> */}
 
               <Button variant="primary" type="submit">
                 Update Password

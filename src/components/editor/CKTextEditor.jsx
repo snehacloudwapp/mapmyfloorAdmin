@@ -1,6 +1,23 @@
 import { CKEditor } from "@ckeditor/ckeditor5-react";
 import ClassicEditor from "@ckeditor/ckeditor5-build-classic";
 
+function uploadAdapterPlugin(editor) {
+  editor.plugins.get("FileRepository").createUploadAdapter = (loader) => {
+    return {
+      upload: async () => {
+        const file = await loader.file;
+
+        return new Promise((resolve) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve({ default: reader.result });
+          reader.readAsDataURL(file);
+        });
+      },
+    };
+  };
+}
+
+
 export default function CKTextEditor({
   value = "",
   onChange,
@@ -14,7 +31,7 @@ export default function CKTextEditor({
         data={value}
        config={{
               placeholder: "Write content here...",
-
+              extraPlugins: [uploadAdapterPlugin],
               /* ✅ FIX HEADING SHIFT */
               heading: {
                 options: [

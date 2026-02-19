@@ -34,7 +34,7 @@ export default function TermsCondition() {
         "
       >
         <ComponentCard title="Add Terms & Conditions Details">
-
+          
           {/* -------- Title Input -------- */}
           <div className="mb-5">
             <label className="block text-sm font-medium mb-2">
@@ -62,7 +62,7 @@ export default function TermsCondition() {
           </div>
 
           {/* -------- Preview (optional — you already had this) -------- */}
-          {/* <pre className="rounded-lg bg-gray-100 p-3 text-sm mb-5">
+          {/* <pre className="rounded-lg bg-gray-100 p-3 text-sm mb-5 text-wrap">
             {description}
           </pre> */}
 

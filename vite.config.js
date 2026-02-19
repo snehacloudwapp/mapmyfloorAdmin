@@ -8,5 +8,5 @@ export default defineConfig({
   plugins: [react(), tailwindcss(), svgr({
     svgrOptions: { icon: true },
   }),],
-  base: '/Mohit/mobidudes-admin/',
+  base: '/Mohit/cashbox/',
 })
