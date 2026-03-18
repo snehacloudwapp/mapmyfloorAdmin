@@ -12,10 +12,10 @@ import SignIn from "./pages/Auth/SignIn";
 
 import UsersTable from "./pages/Users/UsersTable";
 
-import CompleteCashbox from "./pages/CashBoxManagement/CompleteCashbox";
-import AllCashbox from "./pages/CashBoxManagement/AllCashbox";
-import CashboxView from "./pages/CashBoxManagement/CashboxView";
-import BankWithdrawal from "./pages/CashBoxManagement/BankWithdrawal";
+import CompleteCashbox from "./pages/PropertyManagement/CompleteCashbox";
+import AllCashbox from "./pages/PropertyManagement/AllProperty";
+import CashboxView from "./pages/PropertyManagement/PropertyView";
+import BankWithdrawal from "./pages/PropertyManagement/BankWithdrawal";
 
 import HelpCenter from "./pages/ContentManage/HelpCenter";
 import Faqs from "./pages/ContentManage/Faqs";
@@ -25,6 +25,13 @@ import TermsCondition from "./pages/ContentManage/TermsCondition";
 import PrivacyPolicy from "./pages/ContentManage/PrivacyPolicy";
 
 import ChangePassword from "./pages/Setting/ChangePassword";
+import AllProperty from "./pages/PropertyManagement/AllProperty";
+import AllCategory from "./pages/CategoryManagement/AllCategory";
+import AllEnvironment from "./pages/EnvironmentMangement/AllEnvironment";
+import EditUser from "./pages/Users/EditUser";
+import PropertyView from "./pages/PropertyManagement/PropertyView";
+import ViewCategory from "./pages/CategoryManagement/ViewCategory";
+import ViewEnvironment from "./pages/EnvironmentMangement/ViewEnvironment";
 
 
 function App() {
@@ -38,13 +45,23 @@ function App() {
 
             {/* Users */}
             <Route path="users" element={<UsersTable />} />
+            <Route path="user/edit/:id" element={<EditUser />} />
 
 
             {/* CashBox Management */}
+            <Route path="allpropery" element={<AllProperty />} />
+            <Route path="property/view" element={<PropertyView />} />
             <Route path="complete-cashbox" element={<CompleteCashbox />} />
-            <Route path="cashbox/view" element={<CashboxView />} />
-            <Route path="all-cashbox" element={<AllCashbox />} />
+
             <Route path="bank-withdrawals" element={<BankWithdrawal />} />
+
+            {/* Category Management */}AllEnvironment
+            <Route path="allcategory" element={<AllCategory />} />
+            <Route path="category/view" element={<ViewCategory />} />
+
+            {/* Category Management */}
+            <Route path="allenviroment" element={<AllEnvironment />} />
+            <Route path="allenviroment/views" element={<ViewEnvironment />} />
 
 
             {/* Other/Content Management */}

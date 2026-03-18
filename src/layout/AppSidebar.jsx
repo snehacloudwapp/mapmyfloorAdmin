@@ -45,8 +45,11 @@ export const sidebarConfig = [
 
       { label: "Dashboard", path: "/", icon: LuLayoutGrid, size: 18 },
       { label: "User", path: "/users", icon: FaCircleUser, size: 20 },
+      { label: "All Property", path: "/allpropery", icon: FaCircleUser, size: 20 },
+      { label: "All Category", path: "/allcategory", icon: FaCircleUser, size: 20 },
+      { label: "All Environment", path: "/allenviroment", icon: FaCircleUser, size: 20 },
       {
-        label: "CashBox",
+        label: "Property Listing",
         icon: IoHomeOutline,
         size: 20,
         children: [
@@ -114,7 +117,7 @@ function SidebarItem({ item, pathname, closeSidebar }) {
               : "text-white hover:bg-gray-100 hover:text-gray-900"
             }`} >
           <div className="flex items-center gap-3 min-w-0">
-            <span className={`${ICON_WRAPPER} text-gray-400 group-hover:text-gray-600`}>
+            <span className={`${ICON_WRAPPER} text-gray-200 group-hover:text-gray-500`}>
               <Icon size={iconSize} />
             </span>
 
@@ -186,14 +189,14 @@ export default function AppSidebar({ sidebarOpen, closeSidebar }) {
 
   return (
     <aside
-      className={`fixed inset-y-0 left-0 z-40 w-65 bg-slate-900 border-r border-gray-300
+      className={`fixed inset-y-0 left-0 z-40 w-65 bg-[radial-gradient(115.45%_89.59%_at_20.37%_10.38%,#3B9BD6_0%,#08539F_100%)] border-r border-gray-300
         transition-transform duration-300
         ${sidebarOpen ? "translate-x-0" : "-translate-x-full"}`}
     >
       {/* Logo */}
       <Link to="/" onClick={closeSidebar}>
-        <div className="flex h-22 items-center px-6 border-b border-gray-200 z-20 bg-slate-900">
-          <img src={Logo} alt="Logo" className="h-18 w-40" />
+        <div className="flex h-22 items-center justify-center px-6 border-b border-gray-200 z-20 bg-[#3B9BD6]">
+          <img src={Logo} alt="Logo" className="h-15 w-15" />
         </div>
       </Link>
 
@@ -201,7 +204,7 @@ export default function AppSidebar({ sidebarOpen, closeSidebar }) {
       <nav className="h-[80vh] overflow-y-auto px-3 py-6 space-y-8 scrollbar-hide">
         {sidebarConfig.map(section => (
           <div key={section.section}>
-            <p className="mb-3 px-3 text-[11px] font-semibold tracking-wider text-gray-400 uppercase">
+            <p className="mb-3 px-3 text-[11px] font-semibold tracking-wider text-gray-200 uppercase">
               {section.section}
             </p>
 

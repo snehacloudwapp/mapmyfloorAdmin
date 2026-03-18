@@ -8,5 +8,5 @@ export default defineConfig({
   plugins: [react(), tailwindcss(), svgr({
     svgrOptions: { icon: true },
   }),],
-  base: '/Mohit/cashbox/',
+  base: '/SG/propertyListing/',
 })

@@ -1,5 +1,5 @@
 import { useState, useMemo, useEffect } from "react";
-import { getBlogs, deleteBlog } from "../../api/blog";
+
 import { useNavigate } from "react-router-dom";
 import { CiEdit } from "react-icons/ci";
 import { MdDeleteOutline } from "react-icons/md";

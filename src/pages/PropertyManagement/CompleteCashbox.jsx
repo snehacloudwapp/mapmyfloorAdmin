@@ -6,7 +6,6 @@ import Input from "../../components/form/input/InputField";
 import Button from "../../components/ui/button/Button";
 import { IoIosEye } from "react-icons/io";
 import { MdDeleteOutline } from "react-icons/md";
-import { getReviews, deleteReview } from "../../api/home";
 import { toast } from "react-toastify";
 import { AiOutlinePlus } from "react-icons/ai";
 import { CiEdit } from "react-icons/ci";

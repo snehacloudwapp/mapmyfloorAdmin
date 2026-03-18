@@ -24,7 +24,7 @@ const Button = ({
     edit: "rounded-lg bg-yellow-200 p-2 hover:bg-yellow-300",
     delete: "rounded-lg bg-red-200 p-2 hover:bg-red-300",
     view: "rounded-lg bg-blue-100 p-2 hover:bg-blue-200",
-    signIn: "rounded-lg bg-slate-800 p-2 hover:bg-slate-900 text-white",
+    signIn: "rounded-lg bg-[#08539F] hover:bg-slate-900 text-white",
     logout: "rounded-lg text-white bg-red-500 p-2 hover:bg-red-500",
     changePassword: "rounded-lg bg-purple-100 p-2 hover:bg-purple-200",
   };

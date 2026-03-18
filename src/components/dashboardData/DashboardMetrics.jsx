@@ -1,9 +1,5 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { getBlogCount } from "../../api/blog";
-import { getServiceCount } from "../../api/service";
-import { getCareerCount, getVacancyOpenRoleCount } from "../../api/career";
-import { getPortfolioCount } from "../../api/portfolio";
 import DashboardChart from "../chart/DashboardChart";
 
 const metrics = [
@@ -34,8 +30,8 @@ const metrics = [
         ),
     },
     {
-        name: "Earning ",
-        key: "career",
+        name: "Property",
+        key: "property",
         value: "56.65",
         path: "careers/open-jobs",
         gradient: "from-orange-200 to-white",
@@ -105,28 +101,7 @@ const metrics = [
     //         </svg>
     //     ),
     // },
-    {
-        name: "Total Cashbox",
-        key: "portfolio",
-        value: "83",
-        path: "/portfolios",
-        gradient: "from-blue-200 to-white",
-        icon: (
-            <svg
-                xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                className="w-6 h-6 text-blue-600"
-            >
-                <path d="M3 4h18v6H3z" />
-                <path d="M3 10h18v10H3z" />
-            </svg>
-        ),
-    },
+
 
 ];
 
@@ -191,7 +166,7 @@ export default function DashboardMetrics() {
                         {/* Text */}
                         <div>
                             <h4 className="text-2xl font-semibold text-gray-800">
-                                { item.value}
+                                {item.value}
 
                             </h4>
 

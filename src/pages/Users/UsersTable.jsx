@@ -1,6 +1,4 @@
 import { useEffect, useState, useMemo } from "react";
-import { getAboutList } from "../../api/aboutUs";
-import { getImageUrl } from "../../utils/getImageUrl";
 import { useNavigate } from "react-router-dom";
 import PageBreadcrumb from "../../components/common/PageBreadCrumb";
 import { Modal } from "../../components/ui/fullScreenModal/Modal";
@@ -46,278 +44,72 @@ export default function UsersTable() {
 
     const columns = [
         {
-            key: "senderName",
-            label: "Sender Name",
+            key: "Img",
+            label: "Img",
+            type: "image"
         },
         {
-            key: "receiverName",
-            label: "Receiver Name",
+            key: "Titel",
+            label: "Titel",
         },
         {
-            key: "amount",
-            label: "Amount",
+            key: "First Name",
+            label: "First Name",
         },
         {
-            key: "extraFee",
-            label: "Extra Fee",
+            key: "Last Name",
+            label: "Last Name",
         },
         {
-            key: "location",
-            label: "Location",
+            key: "Email",
+            label: "Email",
         },
         {
-            key: "pincode",
-            label: "Pincode",
+            key: "Number",
+            label: "Number",
         },
+
     ];
+
 
     const tableData = [
         {
-            senderName: "Rahul Sharma",
-            receiverName: "Sneha Gupta",
-            amount: 2500,
-            extraFee: 50,
-            location: "Delhi",
-            pincode: 110001,
+            id: 1,
+            Img: "https://dummyimage.com/50x50/000/fff",
+            Titel: "Mr.",
+            "First Name": "Rahul",
+            "Last Name": "Sharma",
+            Email: "rahul.sharma@example.com",
+            Number: "9876543210",
         },
         {
-            senderName: "Amit Verma",
-            receiverName: "Riya Singh",
-            amount: 1800,
-            extraFee: 30,
-            location: "Mumbai",
-            pincode: 400001,
+            id: 2,
+            Img: "https://dummyimage.com/50x50/000/fff",
+            Titel: "Ms.",
+            "First Name": "Sneha",
+            "Last Name": "Gupta",
+            Email: "sneha.gupta@example.com",
+            Number: "9123456780",
         },
         {
-            senderName: "Pankaj Kumar",
-            receiverName: "Neha Sharma",
-            amount: 3200,
-            extraFee: 70,
-            location: "Jaipur",
-            pincode: 302001,
+            id: 3,
+            Img: "https://dummyimage.com/50x50/000/fff",
+            Titel: "Mrs.",
+            "First Name": "Priya",
+            "Last Name": "Verma",
+            Email: "priya.verma@example.com",
+            Number: "9988776655",
         },
         {
-            senderName: "Sneha Gupta",
-            receiverName: "Rahul Sharma",
-            amount: 1500,
-            extraFee: 20,
-            location: "Indore",
-            pincode: 452001,
-        },
-        {
-            senderName: "Vikas Malhotra",
-            receiverName: "Anjali Mehta",
-            amount: 4200,
-            extraFee: 100,
-            location: "Bangalore",
-            pincode: 560001,
-        },
-        {
-            senderName: "Rohit Yadav",
-            receiverName: "Kavita Joshi",
-            amount: 2100,
-            extraFee: 40,
-            location: "Pune",
-            pincode: 411001,
-        },
-        {
-            senderName: "Manish Jain",
-            receiverName: "Priya Kapoor",
-            amount: 3600,
-            extraFee: 60,
-            location: "Chandigarh",
-            pincode: 160017,
-        },
-        {
-            senderName: "Saurabh Mishra",
-            receiverName: "Nidhi Mishra",
-            amount: 1900,
-            extraFee: 25,
-            location: "Lucknow",
-            pincode: 226001,
-        },
-        {
-            senderName: "Kunal Arora",
-            receiverName: "Simran Kaur",
-            amount: 2800,
-            extraFee: 45,
-            location: "Amritsar",
-            pincode: 143001,
-        },
-        {
-            senderName: "Deepak Chauhan",
-            receiverName: "Pooja Chauhan",
-            amount: 5000,
-            extraFee: 120,
-            location: "Noida",
-            pincode: 201301,
-        },
-
-        // -------- 11–20 --------
-        {
-            senderName: "Rakesh Singh",
-            receiverName: "Meenal Singh",
-            amount: 2400,
-            extraFee: 35,
-            location: "Bhopal",
-            pincode: 462001,
-        },
-        {
-            senderName: "Arjun Patel",
-            receiverName: "Kriti Patel",
-            amount: 3100,
-            extraFee: 55,
-            location: "Ahmedabad",
-            pincode: 380001,
-        },
-        {
-            senderName: "Naveen Kumar",
-            receiverName: "Shalini Kumar",
-            amount: 1700,
-            extraFee: 20,
-            location: "Patna",
-            pincode: 800001,
-        },
-        {
-            senderName: "Siddharth Roy",
-            receiverName: "Ananya Roy",
-            amount: 4600,
-            extraFee: 90,
-            location: "Kolkata",
-            pincode: 700001,
-        },
-        {
-            senderName: "Mohit Bansal",
-            receiverName: "Isha Bansal",
-            amount: 2950,
-            extraFee: 50,
-            location: "Gurgaon",
-            pincode: 122001,
-        },
-        {
-            senderName: "Alok Mishra",
-            receiverName: "Ritu Mishra",
-            amount: 1850,
-            extraFee: 25,
-            location: "Gwalior",
-            pincode: 474001,
-        },
-        {
-            senderName: "Harsh Vardhan",
-            receiverName: "Neetu Vardhan",
-            amount: 5200,
-            extraFee: 130,
-            location: "Faridabad",
-            pincode: 121001,
-        },
-        {
-            senderName: "Pradeep Soni",
-            receiverName: "Kanchan Soni",
-            amount: 2600,
-            extraFee: 45,
-            location: "Udaipur",
-            pincode: 313001,
-        },
-        {
-            senderName: "Yogesh Rawat",
-            receiverName: "Pallavi Rawat",
-            amount: 3400,
-            extraFee: 65,
-            location: "Dehradun",
-            pincode: 248001,
-        },
-        {
-            senderName: "Ankit Saxena",
-            receiverName: "Swati Saxena",
-            amount: 2250,
-            extraFee: 30,
-            location: "Bareilly",
-            pincode: 243001,
-        },
-
-        // -------- 21–30 --------
-        {
-            senderName: "Karan Oberoi",
-            receiverName: "Radhika Oberoi",
-            amount: 4100,
-            extraFee: 85,
-            location: "Ludhiana",
-            pincode: 141001,
-        },
-        {
-            senderName: "Sunil Tiwari",
-            receiverName: "Aarti Tiwari",
-            amount: 1600,
-            extraFee: 15,
-            location: "Rewa",
-            pincode: 486001,
-        },
-        {
-            senderName: "Varun Khanna",
-            receiverName: "Neha Khanna",
-            amount: 3800,
-            extraFee: 70,
-            location: "Panipat",
-            pincode: 132103,
-        },
-        {
-            senderName: "Ashish Gupta",
-            receiverName: "Shikha Gupta",
-            amount: 2900,
-            extraFee: 55,
-            location: "Agra",
-            pincode: 282001,
-        },
-        {
-            senderName: "Nitin Agarwal",
-            receiverName: "Poonam Agarwal",
-            amount: 4700,
-            extraFee: 110,
-            location: "Mathura",
-            pincode: 281001,
-        },
-        {
-            senderName: "Sanjay Malviya",
-            receiverName: "Rekha Malviya",
-            amount: 2050,
-            extraFee: 35,
-            location: "Ujjain",
-            pincode: 456001,
-        },
-        {
-            senderName: "Rajeev Nair",
-            receiverName: "Anu Nair",
-            amount: 3550,
-            extraFee: 60,
-            location: "Kochi",
-            pincode: 682001,
-        },
-        {
-            senderName: "Vivek Kulkarni",
-            receiverName: "Snehal Kulkarni",
-            amount: 4400,
-            extraFee: 95,
-            location: "Nagpur",
-            pincode: 440001,
-        },
-        {
-            senderName: "Imran Khan",
-            receiverName: "Sana Khan",
-            amount: 2700,
-            extraFee: 40,
-            location: "Bhiwandi",
-            pincode: 421302,
-        },
-        {
-            senderName: "Faizan Ali",
-            receiverName: "Ayesha Ali",
-            amount: 3300,
-            extraFee: 60,
-            location: "Aligarh",
-            pincode: 202001,
+            id: 4,
+            Img: "https://dummyimage.com/50x50/000/fff",
+            Titel: "Mr.",
+            "First Name": "Aman",
+            "Last Name": "Yadav",
+            Email: "aman.yadav@example.com",
+            Number: "9012345678",
         },
     ];
-
 
     const totalCount = tableData.length;
 
@@ -327,19 +119,29 @@ export default function UsersTable() {
         return tableData.slice(start, end);
     }, [tableData, currentPage, perPage]);
 
+
+    const handleDelete = () => {
+        if (!deleteRow) return;
+
+        setRows(prev => prev.filter(r => r.id !== deleteRow.id));
+        toast.success("Deleted successfully");
+        setDeleteRow(null);
+    };
+
+
     const actions = (row) => {
         return (
             <div className="flex gap-2">
                 <Button
                     size="sm"
                     variant="edit"
-                    onClick={() => navigate(`/faqs/edit/${item.id}`)}
+                    onClick={() => navigate(`/user/edit/${row.id}`)}
                     startIcon={<CiEdit size={18} />}
                 />
                 <Button
                     size="sm"
                     variant="delete"
-                    onClick={() => setDeleteRow(item)}
+                    onClick={() => setDeleteRow(row)}
                     startIcon={<MdDeleteOutline size={18} />}
                 />
             </div>
@@ -391,7 +193,7 @@ export default function UsersTable() {
             </div>
 
             {/* Delete modal */}
-            {/* <Modal
+            <Modal
                 isOpen={!!deleteRow}
                 onClose={() => setDeleteRow(null)}
                 className="flex items-center justify-center max-w-[350px] m-4"
@@ -433,7 +235,7 @@ export default function UsersTable() {
                         </div>
                     </div>
                 </div>
-            </Modal> */}
+            </Modal>
 
 
         </>

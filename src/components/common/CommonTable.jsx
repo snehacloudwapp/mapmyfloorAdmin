@@ -7,7 +7,7 @@ import {
     TableRow,
 } from "../ui/table";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Badge from "../ui/badge/Badge";
 
 export default function CommonTable({
@@ -29,6 +29,7 @@ export default function CommonTable({
 }) {
     const [searchTerm, setSearchTerm] = useState("");
     const [visibilityFilter, setVisibilityFilter] = useState("all");
+
 
     const filteredData = data.filter((row) =>
         columns.some((col) => {
@@ -134,80 +135,82 @@ export default function CommonTable({
 
                     <TableBody className="divide-y divide-gray-100">
                         {filteredData.map((row, index) => (
-                            <TableRow className="hover:bg-gray-200" key={index}>
-                                <TableCell className="px-5 py-3 text-gray-600  text-theme-sm">
-                                    {(currentPage - 1) * perPage + index + 1}
+                          
+                        <TableRow className="hover:bg-gray-200" key={index}>
+                            <TableCell className="px-5 py-3 text-gray-600  text-theme-sm">
+                                {(currentPage - 1) * perPage + index + 1}
+                            </TableCell>
+                            {columns.map((col) => (
+                                <TableCell
+                                    key={col.key}
+                                    className={`px-5 py-3 text-gray-600  ${col.className || ""}`}
+                                >
+                                    
+                                    {col.render ? (
+                                        col.render(row)
+                                    ) : col.type === "image" ? (
+                                        <img
+                                            src={row[col.key] || DEFAULT_IMAGE}
+                                            className="w-10 h-10 rounded-full border"
+                                            onError={(e) => {
+                                                e.target.src = DEFAULT_IMAGE;
+                                            }}
+                                        />
+                                    ) : col.type === "team" ? (
+                                        <div className="flex -space-x-2">
+                                            {row[col.key]?.map((img, i) => (
+                                                <img
+                                                    key={i}
+                                                    src={img}
+                                                    className="w-7 h-7 rounded-full border"
+                                                />
+                                            ))}
+                                        </div>
+                                    ) :
+                                        col.type === "badge" ? (
+                                            <Badge
+                                                size="sm"
+                                                color={
+                                                    row[col.key] === "Active" ||
+                                                        row[col.key] === "active" ||
+                                                        row[col.key] === "Yes" ||
+                                                        row[col.key] === "yes" ||
+                                                        row[col.key] === true
+                                                        ? "success"
+                                                        : row[col.key] === "Pending" ||
+                                                            row[col.key] === "pending"
+                                                            ? "warning"
+                                                            : row[col.key] === "Approved" ||
+                                                                row[col.key] === "approved"
+                                                                ? "success"
+                                                                : row[col.key] === "Rejected" ||
+                                                                    row[col.key] === "rejected"
+                                                                    ? "error"
+                                                                    : row[col.key] === "No" ||
+                                                                        row[col.key] === "no"
+                                                                        ? "warning"
+                                                                        : "error"
+                                                }
+                                            >
+                                                {String(row[col.key])}
+                                            </Badge>
+                                        )
+
+                                            : col.scroll ? (
+                                                <div className="max-h-[90px] overflow-y-auto break-words">
+                                                    {row[col.key]}
+                                                </div>
+                                            ) : (
+                                                row[col.key]
+                                            )}
                                 </TableCell>
-                                {columns.map((col) => (
-                                    <TableCell
-                                        key={col.key}
-                                        className={`px-5 py-3 text-gray-600  ${col.className || ""}`}
-                                    >
-                                        {col.render ? (
-                                            col.render(row)
-                                        ) : col.type === "image" ? (
-                                            <img
-                                                src={row[col.key] || DEFAULT_IMAGE}
-                                                className="w-10 h-10 rounded-full border"
-                                                onError={(e) => {
-                                                    e.target.src = DEFAULT_IMAGE;
-                                                }}
-                                            />
-                                        ) : col.type === "team" ? (
-                                            <div className="flex -space-x-2">
-                                                {row[col.key]?.map((img, i) => (
-                                                    <img
-                                                        key={i}
-                                                        src={img}
-                                                        className="w-7 h-7 rounded-full border"
-                                                    />
-                                                ))}
-                                            </div>
-                                        ) :
-                                            col.type === "badge" ? (
-                                                <Badge
-                                                    size="sm"
-                                                    color={
-                                                        row[col.key] === "Active" ||
-                                                            row[col.key] === "active" ||
-                                                            row[col.key] === "Yes" ||
-                                                            row[col.key] === "yes" ||
-                                                            row[col.key] === true
-                                                            ? "success"
-                                                            : row[col.key] === "Pending" ||
-                                                                row[col.key] === "pending"
-                                                                ? "warning"
-                                                                : row[col.key] === "Approved" ||
-                                                                    row[col.key] === "approved"
-                                                                    ? "success"
-                                                                    : row[col.key] === "Rejected" ||
-                                                                        row[col.key] === "rejected"
-                                                                        ? "error"
-                                                                        : row[col.key] === "No" ||
-                                                                            row[col.key] === "no"
-                                                                            ? "warning"
-                                                                            : "error"
-                                                    }
-                                                >
-                                                    {String(row[col.key])}
-                                                </Badge>
-                                            )
+                            ))}
 
-                                                : col.scroll ? (
-                                                    <div className="max-h-[90px] overflow-y-auto break-words">
-                                                        {row[col.key]}
-                                                    </div>
-                                                ) : (
-                                                    row[col.key]
-                                                )}
-                                    </TableCell>
-                                ))}
-
-                                {/* ---- ACTION BUTTONS ---- */}
-                                {actions && (
-                                    <TableCell className="px-5 py-3">{actions(row)}</TableCell>
-                                )}
-                            </TableRow>
+                            {/* ---- ACTION BUTTONS ---- */}
+                            {actions && (
+                                <TableCell className="px-5 py-3">{actions(row)}</TableCell>
+                            )}
+                        </TableRow>
                         ))}
                     </TableBody>
                 </Table>

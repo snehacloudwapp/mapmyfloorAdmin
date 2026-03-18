@@ -14,7 +14,7 @@ export default function AuthLayout({ children }) {
         </div>
 
         {/* Right / Branding Section */}
-        <div className="hidden h-full w-1/2 items-center justify-center bg-slate-900 lg:flex">
+        <div className="hidden h-full w-1/2 items-center justify-center bg-[radial-gradient(115.45%_89.59%_at_20.37%_10.38%,#3B9BD6_0%,#08539F_100%)] lg:flex">
           <div className="relative z-10 flex flex-col items-center">
 
             {/* Decorative Grid */}
