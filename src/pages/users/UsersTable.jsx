@@ -8,6 +8,9 @@ import { CiEdit } from "react-icons/ci";
 import CommonTable from "../../components/common/CommonTable";
 import Pagination from "../../components/common/Pagination";
 import { MdDeleteOutline } from "react-icons/md";
+import { getAllUsers, updateUserStatus } from "../../api/services/Users";
+import { IoIosEye } from "react-icons/io";
+import { toast } from "react-toastify";
 
 
 /* ---------------- SORT ICONS ---------------- */
@@ -28,122 +31,124 @@ export default function UsersTable() {
     const [search, setSearch] = useState("");
     const [perPage, setPerPage] = useState(10);
     const [currentPage, setCurrentPage] = useState(1);
+    const [totalPages, setTotalPages] = useState(1);
+
     const [sortConfig, setSortConfig] = useState({ key: null, direction: "asc" });
     const [deleteRow, setDeleteRow] = useState(null);
 
-    const [data, setData] = useState([]);
     const [loading, setLoading] = useState(true);
+    const [tableData, settableData] = useState([]);
+
+
+
+
+    const fetchAllUsers = async () => {
+        try {
+            setLoading(true);
+            const res = await getAllUsers(currentPage, perPage, search);
+            settableData(res.data);
+            setTotalPages(res.pagination.total_pages);
+            setCurrentPage(res.pagination.current_page);
+            // console.log(res.data);
+
+        } catch (error) {
+            console.log(error);
+        } finally {
+            setLoading(false);
+        }
+    };
 
     useEffect(() => {
-        setLoading(false);
-    }, []);
+        fetchAllUsers();
+    }, [currentPage, perPage, search]);
+
 
     useEffect(() => {
         setCurrentPage(1);
+
     }, [search]);
 
     const columns = [
         {
-            key: "Img",
+            key: "profile_image",
             label: "Img",
             type: "image"
         },
         {
-            key: "Titel",
-            label: "Titel",
+            key: "first_name",
+            label: "First Name ",
         },
         {
-            key: "First Name",
-            label: "First Name",
-        },
-        {
-            key: "Last Name",
-            label: "Last Name",
-        },
-        {
-            key: "Email",
+            key: "email",
             label: "Email",
         },
+
         {
-            key: "Number",
-            label: "Number",
+            key: "phone",
+            label: "Phone",
         },
+
+        {
+            key: "is_active",
+            label: "Status",
+            render: (row) => (
+                <select
+                    className="border rounded px-2 py-1"
+                    value={row.is_active ? "block" : "unblock"}
+                    onChange={(e) => handleStatusChange(row.id, e.target.value)}
+                >
+                    <option value="block">Block</option>
+                    <option value="unblock">Unblock</option>
+                </select>
+            ),
+        }
 
     ];
 
+    const handleStatusChange = async (id, type) => {
+        try {
+            await updateUserStatus(id, { type });
+            toast.success("Status updated successfully");
+            fetchAllUsers()
+        } catch (error) {
+            console.log(error);
+            toast.success("Status updated successfully");
 
-    const tableData = [
-        {
-            id: 1,
-            Img: "https://dummyimage.com/50x50/000/fff",
-            Titel: "Mr.",
-            "First Name": "Rahul",
-            "Last Name": "Sharma",
-            Email: "rahul.sharma@example.com",
-            Number: "9876543210",
-        },
-        {
-            id: 2,
-            Img: "https://dummyimage.com/50x50/000/fff",
-            Titel: "Ms.",
-            "First Name": "Sneha",
-            "Last Name": "Gupta",
-            Email: "sneha.gupta@example.com",
-            Number: "9123456780",
-        },
-        {
-            id: 3,
-            Img: "https://dummyimage.com/50x50/000/fff",
-            Titel: "Mrs.",
-            "First Name": "Priya",
-            "Last Name": "Verma",
-            Email: "priya.verma@example.com",
-            Number: "9988776655",
-        },
-        {
-            id: 4,
-            Img: "https://dummyimage.com/50x50/000/fff",
-            Titel: "Mr.",
-            "First Name": "Aman",
-            "Last Name": "Yadav",
-            Email: "aman.yadav@example.com",
-            Number: "9012345678",
-        },
-    ];
-
-    const totalCount = tableData.length;
-
-    const paginatedData = useMemo(() => {
-        const start = (currentPage - 1) * perPage;
-        const end = start + perPage;
-        return tableData.slice(start, end);
-    }, [tableData, currentPage, perPage]);
+        }
+    }
 
 
     const handleDelete = () => {
         if (!deleteRow) return;
 
-        setRows(prev => prev.filter(r => r.id !== deleteRow.id));
+        settableData(prev => prev.filter(r => r.id !== deleteRow.id));
         toast.success("Deleted successfully");
         setDeleteRow(null);
     };
 
-
     const actions = (row) => {
         return (
             <div className="flex gap-2">
-                <Button
+                {/* <Button
                     size="sm"
                     variant="edit"
-                    onClick={() => navigate(`/user/edit/${row.id}`)}
                     startIcon={<CiEdit size={18} />}
-                />
+                /> */}
                 <Button
+                    onClick={() => navigate(`/user/view/${row.id}`)}
+                    size="sm"
+                    variant="view"
+                    startIcon={<IoIosEye size={20} />}
+                />
+
+
+                {/* <Button
                     size="sm"
                     variant="delete"
                     onClick={() => setDeleteRow(row)}
                     startIcon={<MdDeleteOutline size={18} />}
-                />
+                /> */}
+
             </div>
         );
     };
@@ -173,19 +178,22 @@ export default function UsersTable() {
                     <CommonTable
                         title="Users List"
                         columns={columns}
-                        data={paginatedData}
+                        data={tableData}
                         actions={actions}
                         currentPage={currentPage}
                         showAddButton={false}
                         addButtonText="Add User"
-                        onAddClick={() => alert("Add button clicked")}
+                        onAddClick={() => navigate("/use/add")}
                         showSearch={true}
+                        searchValue={search}
+                        onSearchChange={setSearch}
                     />
 
                     <Pagination
                         currentPage={currentPage}
-                        totalPages={Math.ceil(totalCount / perPage)}
+                        totalPages={totalPages}
                         onPageChange={(page) => setCurrentPage(page)}
+
                     />
                 </div>
 

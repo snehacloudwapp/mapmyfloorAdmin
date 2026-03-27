@@ -1,37 +1,29 @@
 import { Routes, Route } from "react-router-dom";
 import ProtectedRoute from "./routes/ProtectedRoute";
 import AppLayout from "./layout/AppLayout";
-import Home from "./pages/Dashboard/Home";
-import NotFound from "./pages/OtherPage/NotFound";
+import Home from "./pages/dashboard/Home";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import './App.css'
 
+import SignIn from "./pages/auth/SignIn";
 
-import SignIn from "./pages/Auth/SignIn";
+import UsersTable from "./pages/users/UsersTable";
+import EditUser from "./pages/users/EditUser";
+import ViewUser from "./pages/users/ViewUser";
 
-import UsersTable from "./pages/Users/UsersTable";
+import AllProperty from "./pages/propertyManagement/AllProperty";
+import PropertyView from "./pages/propertyManagement/PropertyView";
 
-import CompleteCashbox from "./pages/PropertyManagement/CompleteCashbox";
-import AllCashbox from "./pages/PropertyManagement/AllProperty";
-import CashboxView from "./pages/PropertyManagement/PropertyView";
-import BankWithdrawal from "./pages/PropertyManagement/BankWithdrawal";
+import AllCategory from "./pages/categoryManagement/AllCategory";
+import AddCategory from "./pages/categoryManagement/AddCategory";
+import EditCategory from "./pages/categoryManagement/editCategory";
 
-import HelpCenter from "./pages/ContentManage/HelpCenter";
-import Faqs from "./pages/ContentManage/Faqs";
-import AddFaq from "./pages/ContentManage/AddFaq";
-import EditFaq from "./pages/ContentManage/EditFaq";
-import TermsCondition from "./pages/ContentManage/TermsCondition";
-import PrivacyPolicy from "./pages/ContentManage/PrivacyPolicy";
-
-import ChangePassword from "./pages/Setting/ChangePassword";
-import AllProperty from "./pages/PropertyManagement/AllProperty";
-import AllCategory from "./pages/CategoryManagement/AllCategory";
-import AllEnvironment from "./pages/EnvironmentMangement/AllEnvironment";
-import EditUser from "./pages/Users/EditUser";
-import PropertyView from "./pages/PropertyManagement/PropertyView";
-import ViewCategory from "./pages/CategoryManagement/ViewCategory";
-import ViewEnvironment from "./pages/EnvironmentMangement/ViewEnvironment";
+import AllFacilities from "./pages/facilitiesMangement/AllFacilities";
+import AddFacilities from "./pages/facilitiesMangement/AddFacilities";
+import ViewFacilities from "./pages/facilitiesMangement/ViewFacilitie";
+import EditFacilities from "./pages/facilitiesMangement/EditFacilities";
+import NotFound from "./pages/OtherPage/NotFound";
 
 
 function App() {
@@ -45,36 +37,23 @@ function App() {
 
             {/* Users */}
             <Route path="users" element={<UsersTable />} />
+            <Route path="user/view/:id" element={<ViewUser />} />
             <Route path="user/edit/:id" element={<EditUser />} />
 
-
-            {/* CashBox Management */}
+            {/* propertyview Management */}
             <Route path="allpropery" element={<AllProperty />} />
-            <Route path="property/view" element={<PropertyView />} />
-            <Route path="complete-cashbox" element={<CompleteCashbox />} />
-
-            <Route path="bank-withdrawals" element={<BankWithdrawal />} />
-
-            {/* Category Management */}AllEnvironment
-            <Route path="allcategory" element={<AllCategory />} />
-            <Route path="category/view" element={<ViewCategory />} />
+            <Route path="property/view/:id" element={<PropertyView />} />
 
             {/* Category Management */}
-            <Route path="allenviroment" element={<AllEnvironment />} />
-            <Route path="allenviroment/views" element={<ViewEnvironment />} />
+            <Route path="allcategory" element={<AllCategory />} />
+            <Route path="addcategory" element={<AddCategory />} />
+            <Route path="category/edit/:id" element={<EditCategory />} />
 
-
-            {/* Other/Content Management */}
-            <Route path="help-center" element={<HelpCenter />} />
-            <Route path="faqs" element={<Faqs />} />
-            <Route path="add/faqs" element={<AddFaq />} />
-            <Route path="faqs/edit/:id" element={<EditFaq />} />
-            <Route path="terms-condition" element={<TermsCondition />} />
-            <Route path="privacy-policy" element={<PrivacyPolicy />} />
-
-
-            {/* Setting */}
-            <Route path="change-password" element={<ChangePassword />} />
+            {/* facilities Management */}
+            <Route path="allfacilities" element={<AllFacilities />} />
+            <Route path="allenviroment/views" element={<ViewFacilities />} />
+            <Route path="facilities/edit/:id" element={<EditFacilities />} />
+            <Route path="addfacilities" element={<AddFacilities />} />
 
 
             {/* Not Found */}

@@ -2,7 +2,7 @@ import { Link, useNavigate } from "react-router";
 import { useEffect, useRef } from "react";
 import Button from "../components/ui/button/Button";
 import { IoMdLogOut } from "react-icons/io";
-import { logout as logoutUser } from "../api/auth";
+import { logout as logoutUser } from "../api/services/Auth";
 
 function AppHeader({ sidebarOpen, setSidebarOpen }) {
   const navigate = useNavigate();

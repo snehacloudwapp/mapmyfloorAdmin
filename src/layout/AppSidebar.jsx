@@ -1,23 +1,10 @@
 import { Link, useLocation } from "react-router-dom";
 import { useState, useEffect } from "react";
 import { LuLayoutGrid } from "react-icons/lu";
-import { HiOutlineUserCircle } from "react-icons/hi";
-import { FaTimeline, FaHand, FaCircleUser } from "react-icons/fa6";
-import { FaUserTie } from "react-icons/fa";
-import { AiFillHome } from "react-icons/ai";
-import { MdGroup, MdOutlineContentCopy } from "react-icons/md";
-import { HiNewspaper } from "react-icons/hi2";
-import { RiGalleryLine } from "react-icons/ri";
-import { CgMoreO } from "react-icons/cg";
-import { TbReport } from "react-icons/tb";
-import { CiViewList } from "react-icons/ci";
-import { LuCalendarDays } from "react-icons/lu";
-import { IoHomeOutline } from "react-icons/io5";
-import { FaGraduationCap } from "react-icons/fa6";
-
-
+import { FaCircleUser } from "react-icons/fa6";
 import Logo from '/images/logo/logo.png'
-import { IoMdSettings } from "react-icons/io";
+import { MdOutlineCategory, MdOutlineHomeWork, MdOutlineFeaturedPlayList } from "react-icons/md";
+
 
 /* ================= ICON WRAPPER ================= */
 const ICON_WRAPPER = "flex items-center justify-center shrink-0";
@@ -44,45 +31,45 @@ export const sidebarConfig = [
     items: [
 
       { label: "Dashboard", path: "/", icon: LuLayoutGrid, size: 18 },
-      { label: "User", path: "/users", icon: FaCircleUser, size: 20 },
-      { label: "All Property", path: "/allpropery", icon: FaCircleUser, size: 20 },
-      { label: "All Category", path: "/allcategory", icon: FaCircleUser, size: 20 },
-      { label: "All Environment", path: "/allenviroment", icon: FaCircleUser, size: 20 },
-      {
-        label: "Property Listing",
-        icon: IoHomeOutline,
-        size: 20,
-        children: [
+      { label: "Users", path: "/users", icon: FaCircleUser, size: 20 },
+      { label: "Properties", path: "/allpropery", icon: MdOutlineHomeWork, size: 20 },
+      { label: "Categories", path: "/allcategory", icon: MdOutlineCategory, size: 20 },
+      { label: "Facilities", path: "/allfacilities", icon: MdOutlineFeaturedPlayList, size: 20 },
+      // {
+      //   label: "Property Listing",
+      //   icon: IoHomeOutline,
+      //   size: 20,
+      //   children: [
 
-          { label: "Complete Cashbox", path: "/complete-cashbox", size: 16 },
-          { label: "All Cashbox", path: "/all-cashbox", size: 16 },
-          { label: "Bank  Withdrawals", path: "/bank-withdrawals", size: 16 },
-        ],
-      },
+      //     { label: "Complete Cashbox", path: "/complete-cashbox", size: 16 },
+      //     { label: "All Cashbox", path: "/all-cashbox", size: 16 },
+      //     { label: "Bank  Withdrawals", path: "/bank-withdrawals", size: 16 },
+      //   ],
+      // },
 
-      {
-        label: "Others",
-        icon: MdOutlineContentCopy,
-        size: 20,
-        children: [
-          { label: "Help Center", path: "/help-center", size: 16 },
-          { label: "FAQ", path: "/faqs", size: 16 },
-          { label: "Terms & Condition", path: "/terms-condition", size: 16 },
-          { label: "Privacy Policy", path: "/privacy-policy", size: 16 },
+      // {
+      //   label: "Others",
+      //   icon: MdOutlineContentCopy,
+      //   size: 20,
+      //   children: [
+      //     { label: "Help Center", path: "/help-center", size: 16 },
+      //     { label: "FAQ", path: "/faqs", size: 16 },
+      //     { label: "Terms & Condition", path: "/terms-condition", size: 16 },
+      //     { label: "Privacy Policy", path: "/privacy-policy", size: 16 },
 
-        ],
-      },
-      {
-        label: "Settings",
-        icon: IoMdSettings,
-        size: 16,
-        children: [
-          {
-            label: "Change Password", path: "/change-password", size: 16
-          }
+      //   ],
+      // },
+      // {
+      //   label: "Settings",
+      //   icon: IoMdSettings,
+      //   size: 16,
+      //   children: [
+      //     {
+      //       label: "Change Password", path: "/change-password", size: 16
+      //     }
 
-        ],
-      },
+      //   ],
+      // },
     ],
   },
 ];
@@ -173,7 +160,7 @@ function SidebarItem({ item, pathname, closeSidebar }) {
     >
       {isActive && <span className="absolute left-0 top-1/2 h-5 w-1 -translate-y-1/2 rounded-r bg-blue-600" />}
 
-      <span className={`${ICON_WRAPPER} ${isActive ? "text-blue-600" : "text-gray-400 group-hover:text-gray-600"}`}>
+      <span className={`${ICON_WRAPPER} ${isActive ? "text-blue-600" : "text-gray-100 group-hover:text-gray-600"}`}>
         <Icon size={iconSize} />
       </span>
 

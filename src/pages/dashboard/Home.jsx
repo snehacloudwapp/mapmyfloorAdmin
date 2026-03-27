@@ -25,33 +25,7 @@ export default function Home() {
     },
   };
 
-  const topUsers = [
-    {
-      name: "Murry blake johnston",
-      phone: "1 8706622056",
-      amount: 20690.8,
-    },
-    {
-      name: "Michael Helo",
-      phone: "1 3108800876",
-      amount: 19846.11,
-    },
-    {
-      name: "Angelo Lattas",
-      phone: "1 8187433874",
-      amount: 615,
-    },
-    {
-      name: "Addison George",
-      phone: "1 7863268587",
-      amount: 80,
-    },
-    {
-      name: "Alan Wrench",
-      phone: "1 8052467116",
-      amount: 5,
-    },
-  ];
+
 
   useEffect(() => {
     setTimeout(() => {

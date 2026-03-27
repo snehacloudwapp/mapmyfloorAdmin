@@ -5,7 +5,8 @@ import { EyeCloseIcon, EyeIcon } from "../../icons";
 import Label from "../form/Label";
 import Input from "../form/input/InputField";
 import Button from "../ui/button/Button";
-import { login, setAuth, isAuthenticated } from "../../api/auth";
+import { isAuthenticated, login, setAuth } from "../../api/services/Auth";
+
 
 export default function SignInForm() {
   const navigate = useNavigate();

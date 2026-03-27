@@ -1,24 +1,18 @@
+
 import React from "react";
 import { useNavigate } from "react-router-dom";
 import PageBreadcrumb from "../../components/common/PageBreadCrumb";
+import { FaBuilding } from "react-icons/fa";
 
-export default function PropertyView() {
+
+export default function ViewFacilitie() {
     const navigate = useNavigate();
 
     // 🔹 Static data (as provided by you)
-    const propertyListing = {
-        listingTitle: "Luxury Apartment in Mumbai",
-        listingType: "Sale",
-        propertyCategory: "Apartment",
-        bhkType: "3BHK",
-        location: "Mumbai",
-        uploadPhoto: [
-            " https://dummyimage.com/50x50/000/fff",
-            "https://dummyimage.com/50x50/000/fff"
-        ],
-        price: "₹ 75,00,000",
-        propertyFeatures: ["Parking", "Lift", "Gym"],
-        environment: "Residential"
+    const propertyCategory = {
+        Name: "Luxury Apartment",
+        category: "Apartment",
+        icon: "https://cdn-icons-png.flaticon.com/512/69/69524.png",
     };
 
     return (
@@ -34,37 +28,20 @@ export default function PropertyView() {
             "
             >
                 {/* DETAILS */}
-                <Section title="User Details">
+                <Section title="Property Details">
                     <Grid>
-                        <Item label="Listing Title" value={propertyListing.listingTitle} />
-                        <Item label="Listing Type" value={propertyListing.listingType} />
-                        <Item label="Property Category" value={propertyListing.propertyCategory} />
-
-                        <Item label="BHK Type" value={propertyListing.bhkType} />
-                        <Item label="Price" value={propertyListing.price} />
-
+                        <Item label="type" value={propertyCategory.Name} />
+                        <Item label=" Category Name" value={propertyCategory.category} />
                         <Item
-                            label="Property Features"
-                            value={propertyListing.propertyFeatures?.join(", ")}
-                        />
-
-                        <Item label="Environment" value={propertyListing.environment} />
-
-                        <Item
-                            label="Upload Photo"
+                            label="Category"
                             value={
-                                <div className="flex gap-2 flex-wrap">
-                                    {propertyListing.uploadPhoto?.map((img, index) => (
-                                        <img
-                                            key={index}
-                                            src={img}
-                                            alt="property"
-                                            className="w-16 h-16 object-cover rounded border"
-                                        />
-                                    ))}
+                                <div className="flex items-center gap-2">
+                                    <img src={propertyCategory.icon} alt="" className="w-5 h-5" />
+                                    <span>{propertyCategory.category}</span>
                                 </div>
                             }
                         />
+
                     </Grid>
                 </Section>
 
