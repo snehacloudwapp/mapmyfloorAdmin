@@ -8,8 +8,7 @@ export default function Home() {
   const [selectedYear, setSelectedYear] = useState(null);
   const chartYear = selectedYear || "2023";
 
-
-
+  
   const chartDataByYear = {
     2023: {
       title: "Revenue 2023",
@@ -24,7 +23,6 @@ export default function Home() {
       data: [15, 20, 28, 35, 26, 32, 40, 45, 38, 44, 50, 55],
     },
   };
-
 
 
   useEffect(() => {
